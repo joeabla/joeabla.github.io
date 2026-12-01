@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joe Abla, game designer</title>
+<meta name="description" content="Joe Abla, junior game designer: game systems, balance and level design. A physical board game in playtesting, a live Balatro balance mod, a puzzle escape and a fishing game about fair randomness.">
+<link rel="preload" href="assets/fonts/recursive-latin-full.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap"><header class="top"><a class="me" href="index.html">Joe Abla</a><a class="opt" href="index.html#work">Projects</a><a class="opt" href="cv.html">CV</a><a class="mail" href="mailto:joeabla272@gmail.com">Email me</a></header></div>
+<main class="wrap">
+<section class="hero home2">
+  <div>
+    <h1>I design game systems, balance them, and build levels that teach without a word.</h1>
+    <p class="sub">I'm Joe, a junior game designer. I graduated in Computer Science in 2026, and I prototype my own ideas: on paper, in Unity, and inside other people's games.</p>
+  </div>
+  <div class="facts">
+    <dl class="fast">
+      <dt>Looking for</dt><dd>Game, systems, level or balance design roles</dd>
+      <dt>Released</dt><dd>Balatro Rebalanced, a mod with 750+ downloads</dd>
+      <dt>Experience</dt><dd>Game development intern at SIV Games, 2025</dd>
+      <dt>Based in</dt><dd>Beirut, UTC+2. Remote or relocation</dd>
+      <dt>Speaks</dt><dd>English, French, Arabic</dd>
+    </dl>
+    <div class="cta"><a class="btn" href="Joe_Abla_CV.pdf">Download my CV (PDF)</a><a class="btn alt" href="mailto:joeabla272@gmail.com">joeabla272@gmail.com</a></div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h" style="scroll-margin-top:12px">
+  <h2 id="work-h" class="vh">Projects</h2>
+  <div class="plist" id="plist">
+  <article class="prow" data-key="balatro" style="--tint:var(--t-red);--c:var(--sam)">
+    <div class="pvis live"><div class="live jview bg-slate" id="jv-home" role="region" aria-label="Joker changes in Balatro Rebalanced">
+  <div class="jstage">
+    <div class="jleft">
+      <div class="jsprite"><img class="on" src="assets/jokers/superposition.png" alt="Superposition, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/hanging_chad.png" alt="Hanging Chad, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/splash.png" alt="Splash, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/onyx_agate.png" alt="Onyx Agate, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/marble.png" alt="Marble Joker, Joker card from Balatro" width="142" height="190"></div>
+      <div class="jnav"><button class="cnav" type="button" data-d="-1" aria-label="Previous Joker"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="jdots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><button class="cnav" type="button" data-d="1" aria-label="Next Joker"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <div class="jpanels" aria-live="polite"><div class="jpanel on"><p class="jname">Superposition</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Create a <span class="ku">Tarot</span> card if poker hand contains an <span class="ko">Ace</span> and a <span class="ko">Straight</span></p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p>If played hand contains an <span class="ko">Ace</span> and a <span class="ko">Straight</span>, <mark>add a <span class="ku">Purple Seal</span> to the <span class="ko">Ace</span></mark></p></div></div><div class="jpanel"><p class="jname">Hanging Chad</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Retrigger <span class="ko">first</span> played card used in scoring <span class="ko">2</span> additional times</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p>Retrigger the <span class="ko">first</span> <mark>and <span class="ko">last</span></mark> played card in scoring</p></div></div><div class="jpanel"><p class="jname">Splash</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Every <span class="ko">played card</span> counts in scoring</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p>Every <span class="ko">played card</span> counts in scoring. <mark>Cards that wouldn&#39;t have scored in the original hand trigger an <span class="ko">extra time</span></mark></p></div></div><div class="jpanel"><p class="jname">Onyx Agate</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Played cards with <span class="ks">Club</span> suit give <span class="kr">+7</span> Mult when scored</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p><mark>Retrigger</mark> any played <span class="ks">Clubs</span></p></div></div><div class="jpanel"><p class="jname">Marble Joker</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Adds one <span class="ko">Stone</span> card to the deck when <span class="ko">Blind</span> is selected</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p><mark>On the first hand of each round, turn the <span class="ko">2</span> lowest ranked cards into</mark> <span class="ko">Stone Cards</span></p></div></div></div>
+  </div>
+  <div class="jtags"><p class="jtag on">Same play pattern, bigger payoff</p><p class="jtag">Still a retrigger Joker, but not as polarizing</p><p class="jtag">Keeps the same niche, with an extra effect</p><p class="jtag">Still the Clubs Joker</p><p class="jtag">Still makes Stone Cards, transforms your deck instead of bloating it</p></div>
+</div></div>
+    <div class="ptxt">
+      <span class="sticker" style="--c:var(--sam)">Released, 750+ downloads</span>
+      <h3><a href="balatro.html">Balatro Rebalanced</a></h3>
+      <p class="what">A balance mod for Balatro, the poker roguelike. It reworks the Jokers and items players always skip.</p>
+      <dl class="spec"><div><dt>I did</dt><dd>Solo: balance design and all code</dd></div><div><dt>Time</dt><dd>About a month</dd></div><div><dt>Tools</dt><dd>Lua, Steamodded, GLSL</dd></div></dl>
+      <div class="pp"><b>Keep a card's identity</b><span>Make a weak card good without turning it into something else.</span></div>
+      <p class="proof">A player on the Balatro Discord, after my Superposition rework: <q>SUPERPOSITION IS FINALLY WORTH IT!!!</q></p>
+      <a class="more" href="balatro.html">Read the case study<span class="vh">: Balatro Rebalanced</span></a>
+    </div>
+  </article>
+  <article class="prow" data-key="turnabout" style="--tint:var(--t-gold);--c:var(--egy)">
+    <div class="pvis live"><div class="live ccar" id="cc-home" role="region" aria-roledescription="carousel" aria-label="Turnabout Auction cards from the current build">
+  <ul class="ctrack" tabindex="0"><li><img src="assets/cards/v02/golden_buddha.webp" alt="Golden Buddha, Monk, value 300: This artefact loses 50 sell value for every other artefact you are selling with it." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/mummys_sarcophagus.webp" alt="Mummy's Sarcophagus, Mummy's Curse, value 300: You cannot draw new artefacts the turn after selling this artefact." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/champions_chariot.webp" alt="Champion's Chariot, Olympic Games, value 150: If another player is selling more artefacts than you, this artefact loses 80 sell value." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/captain_kidds_map_piece.webp" alt="Captain Kidd's Map Piece, Captain Kidd's Treasure, value 40: This artefact gains 40 sell value for every other Captain Kidd's Map Piece you've sold this game." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/devouring_idol.webp" alt="Devouring Idol, Hunger of the Gods, value 50: This artefact gains 50 sell value for every artefact you've destroyed this turn." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/spear_of_mercy.webp" alt="Spear of Mercy, Samurai, value 100: Triple this artefact's final sell value. Then the player with the least gold gains gold equal to that amount. (even if it's you!)" width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/cleopatras_earring.webp" alt="Cleopatra's Earring, Cleopatra, value 20: Attachment: Egyptian. Double the final sell value of the artefact this is attached to." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/tablet_of_the_oracle.webp" alt="Tablet of the Oracle, Greek Marketplace, value 40: Your artefacts that have conditions gain 30 sell value for each condition met." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/company_ledger.webp" alt="Company Ledger, Royal Trading Company, value 50: This artefact gains 50 sell value for each player you've traded with this turn." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/emperors_sealed_urn.webp" alt="Emperor's Sealed Urn, The Final Eclipse, value 50: If this is the last turn, and this artefact is still in your hand after the selling phase, destroy it to gain 300 gold." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/shadow_double.webp" alt="Shadow Double, Ninja, value 60: During the trading phase, you can destroy this artefact to shuffle all your other artefacts back into the deck, and draw 9 new artefacts." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/golden_scarab.webp" alt="Golden Scarab, God of the Sun, value 20: This artefact's final sell value is tripled." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/marble_bust.webp" alt="Marble Bust, The Arts, value 50: If you are selling exactly 3 artefacts from The Arts Set, double this artefact's final sell value. If the other 2 are the Marble Head and Marble Legs, also triple this artefact's final sell value." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/bottomless_rum_barrel.webp" alt="Bottomless Rum Barrel, Black Market, value 30: If you are selling 7 artefacts or more, give all your artefacts 20 sell value." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/obsidian_skull.webp" alt="Obsidian Skull, Curse of the Serpent, value 100: When you sell this artefact, destroy your entire hand. If you are selling 4 or more artefacts from the Curse of the Serpent Set, give all your other artefacts 30 sell value instead." width="520" height="470" loading="lazy"></li><li><img src="assets/cards/v02/convincing_forgery.webp" alt="Convincing Forgery, no set, value ?: This artefact can copy any other artefact of your choice." width="520" height="470" loading="lazy"></li></ul>
+  <button class="cnav prev" type="button" aria-label="Previous card"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="cnav next" type="button" aria-label="Next card"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="ccount" aria-live="polite">1 / 16</span>
+</div></div>
+    <div class="ptxt">
+      <span class="sticker" style="--c:var(--arts)">In playtesting</span>
+      <h3><a href="turnabout.html">Turnabout Auction</a></h3>
+      <p class="what">A physical board game about bluffing, trading and selling artefacts from different eras of history to an auction house.</p>
+      <dl class="spec"><div><dt>I did</dt><dd>Solo: card and systems design, balance, playtesting, rulebook</dd></div><div><dt>Time</dt><dd>Ongoing</dd></div><div><dt>Players</dt><dd>3 to 4</dd></div></dl>
+      <div class="pp"><b>Free value isn't interesting</b><span>Every card should hand you a decision and make you rethink your plan.</span></div>
+      <p class="proof">Playtested regularly, with small changes after every session. Added up, those changes have made a very different game from the first draft.</p>
+      <a class="more" href="turnabout.html">Read the case study<span class="vh">: Turnabout Auction</span></a>
+    </div>
+  </article>
+  <article class="prow" data-key="unfold" style="--tint:var(--t-lilac);--c:var(--mum)">
+    <a class="pvis" href="unfold.html" tabindex="-1" aria-hidden="true"><video src="media/unfold-thumb.mp4" poster="media/unfold-thumb.jpg" autoplay muted loop playsinline preload="auto" aria-label="Short clips from five rooms: doors, stairs and clues appearing as the fire moves"></video></a>
+    <div class="ptxt">
+      <span class="sticker" style="--c:var(--mum)">University project</span>
+      <h3><a href="unfold.html">Unfold Escape</a></h3>
+      <p class="what">A first-person puzzle escape. Move your lamp's fire, and walls, stairs and doors appear or vanish.</p>
+      <dl class="spec"><div><dt>I did</dt><dd>Game and level design, all programming</dd></div><div><dt>Team</dt><dd>2, art by my collaborator</dd></div><div><dt>Time</dt><dd>2 weeks</dd></div><div><dt>Tools</dt><dd>Unity, C#</dd></div></dl>
+      <div class="pp"><b>Teach without a tutorial</b><span>Rooms, light and sound tell players where to walk and what to look at.</span></div>
+      <p class="proof">Testers solved all five rooms without a line of tutorial text.</p>
+      <a class="more" href="unfold.html">Read the case study<span class="vh">: Unfold Escape</span></a>
+    </div>
+  </article>
+  <article class="prow" data-key="tidecaller" style="--tint:var(--t-sky);--c:var(--map)">
+    <div class="pvis live"><div class="live fmini" id="fm-home" role="region" aria-label="Fishing minigame using Tidecaller's drop rates">
+  <div class="fscene"><svg class="fbg" viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="SKY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD8F2"/><stop offset="1" stop-color="#E4F5FB"/></linearGradient>
+      <linearGradient id="SEA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4AA3CC"/><stop offset="1" stop-color="#1F5F86"/></linearGradient></defs>
+      <rect width="400" height="175" fill="url(#SKY)"/><circle cx="335" cy="28" r="14" fill="#FFE59A"/>
+      <path d="M0 62 Q60 50 120 60 T260 56 T400 60 V75 H0Z" fill="#7CC07A"/><path d="M0 70 Q90 62 190 70 T400 68 V80 H0Z" fill="#5FA86A"/>
+      <rect y="76" width="400" height="99" fill="url(#SEA)"/>
+      <g stroke="#ffffff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"><path d="M30 98q10-5 20 0t20 0"/><path d="M300 92q10-5 20 0t20 0"/><path d="M150 140q10-5 20 0t20 0"/><path d="M330 150q10-5 20 0t20 0"/><path d="M60 158q10-5 20 0t20 0"/></g>
+      <path d="M-6 178 L118 34" stroke="#6B4429" stroke-width="7" stroke-linecap="round"/><path d="M118 34 Q190 40 240 112" stroke="#1C231F" stroke-width="1.2" fill="none" stroke-opacity=".7"/>
+    </svg>
+    <span class="fring"></span><span class="fbob"><i></i></span>
+    <div class="ffish" aria-hidden="true"></div>
+    <div class="fbanner" aria-live="polite"></div>
+    <button class="fcast" type="button">Cast</button>
+  </div>
+  <div class="fhud">
+    <div class="fluck"><span class="fll">Your luck</span><span class="fmeter"><i></i></span><span class="flv"></span></div>
+    <p class="fmsg"></p>
+    <div class="flog" aria-label="Your last catches"></div>
+  </div>
+</div></div>
+    <div class="ptxt">
+      <span class="sticker" style="--c:var(--map)">Senior study, 2026</span>
+      <h3><a href="tidecaller.html">Tidecaller</a></h3>
+      <p class="what">An adaptive drop-rate system that makes luck feel fair, tested in a small fishing game.</p>
+      <dl class="spec"><div><dt>I did</dt><dd>Solo: systems design and all code</dd></div><div><dt>Time</dt><dd>6 weeks</dd></div><div><dt>Tools</dt><dd>Unity 6, C#</dd></div></dl>
+      <div class="pp"><b>Design for how players think</b><span>Players expect bad luck to even out. I made the game agree with them.</span></div>
+      <p class="proof">Dry spells get shorter, and across 100,000 simulated casts every rarity still lands within 0.01% of its stated odds.</p>
+      <a class="more" href="tidecaller.html">Read the case study<span class="vh">: Tidecaller</span></a>
+    </div>
+  </article>
+  </div>
+  <article class="prow small" data-key="carnival" style="--tint:var(--t-orange);--c:var(--monk)">
+    <a class="pvis" href="carnival.html" tabindex="-1" aria-hidden="true"><img src="assets/carnival-battle.webp" alt="" loading="lazy"></a>
+    <div class="ptxt">
+      <span class="sticker" style="--c:var(--monk)">Seven-day jam</span>
+      <h3><a href="carnival.html">Carnival Conquest</a></h3>
+      <p class="what">A carnival RPG where every fight is a wheel spin. My enemies each use the wheel differently, like a popcorn stand whose every pop hurts it and uncovers a stronger attack.</p>
+      <dl class="spec"><div><dt>I did</dt><dd>Wheel combat code, enemy design</dd></div><div><dt>Team</dt><dd>8</dd></div><div><dt>Tools</dt><dd>Unity</dd></div></dl>
+      
+      
+      <a class="more" href="carnival.html">Read the case study<span class="vh">: Carnival Conquest</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="xp one" aria-label="Experience and education">
+  <div>
+    <h2>Experience</h2>
+    <ul>
+      <li><b>Mythical Descent</b><span>Volunteer programmer on an independent team, remote. Ongoing.</span></li>
+      <li><b>SIV Games, Tunis</b><span>Game development intern, remote, June to October 2025. Sole designer and developer on an early zoo management game in Unity.</span></li>
+      <li><b>Notre Dame University, Lebanon</b><span>BS Computer Science, graphics and animation, 2026. Dean's List.</span></li>
+    </ul>
+    <p class="taste1">Off the clock, I keep coming back to Balatro, Clair Obscur: Expedition 33, Overwatch and Hearthstone.</p>
+  </div>
+</section>
+</main>
+<footer class="wrap"><div class="panel" style="--tint:var(--t-gold)"><h2>Looking for a junior designer?</h2><p>I'm looking for game design, systems design, level design and balance roles, remote or with relocation.</p><div class="links"><a href="mailto:joeabla272@gmail.com">joeabla272@gmail.com</a><a href="Joe_Abla_CV.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/joe-abla">LinkedIn</a><a href="https://github.com/Djoaieuh">GitHub</a><a href="https://djoaieuh.itch.io">itch.io</a></div></div><small>© 2026 Joe Abla. Balatro is a trademark of LocalThunk and Playstack; Joker art is from Balatro by LocalThunk. Balatro Rebalanced is an unofficial fan mod.</small></footer>
+<script src="site.js"></script>
+</body>
+</html>

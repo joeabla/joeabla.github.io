@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making the Jokers players skip worth picking: Balatro Rebalanced, by Joe Abla</title>
+<meta name="description" content="How Balatro Rebalanced makes weak Jokers worth picking without changing what they are.">
+<link rel="preload" href="assets/fonts/recursive-latin-full.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap"><header class="top"><a class="me" href="index.html">Joe Abla</a><a class="opt" href="index.html#work">Projects</a><a class="opt" href="cv.html">CV</a><a class="mail" href="mailto:joeabla272@gmail.com">Email me</a></header></div>
+<main class="wrap proj">
+<article class="panel case" style="--tint:var(--t-red)">
+<div class="p-head"><span class="sticker" style="--c:var(--sam)">Released, 750+ downloads</span><span class="pname">Balatro Rebalanced</span></div>
+  <h1>Making the Jokers players skip worth picking</h1>
+  <p class="lede">Balatro is a poker roguelike: you build a deck and collect Jokers, passive cards that change how your hands score. Balatro Rebalanced is my balance mod for it, released on Thunderstore.</p>
+  <dl class="meta-row"><div><dt>Role</dt><dd>Solo designer and developer</dd></div><div><dt>Time</dt><dd>About a month, 2026</dd></div><div><dt>Tools</dt><dd>Lua, Steamodded, Lovely, GLSL</dd></div><div><dt>Status</dt><dd>Released</dd></div><div><dt>Feedback</dt><dd>Players on the Balatro Discord</dd></div></dl>
+  <div class="results"><h2>Results so far</h2><ul><li>750+ downloads on Thunderstore.</li><li>A player on the Balatro Discord, after the Superposition rework: <q>SUPERPOSITION IS FINALLY WORTH IT!!!</q></li><li>Many changes came from back-and-forth with players on the Discord, including buffs walked back when they went too far.</li></ul></div>
+  <div class="p-links"><a href="https://github.com/Djoaieuh/BalatroRebalanced">Source on GitHub</a><a href="https://thunderstore.io/c/balatro/p/Djoaieuh/BalatroRebalanced/">Thunderstore page</a><a href="https://github.com/Djoaieuh/BalatroRebalanced/blob/main/PATCHNOTES.md">Full patch notes</a></div>
+  <h2 class="sub-h">The problem</h2>
+  <p class="body">The base game stays balanced partly by filling the pool with weak Jokers. Nobody enjoys drawing filler, so those cards get skipped run after run. My constraint: make them worth picking without turning them into different cards.</p>
+  <div class="principle" style="--c:var(--sam)"><b>Keep a card's identity</b><p>The easy fix for a weak card is to give it an effect already known to be strong. It gets picked more, but by people who wanted that other effect. I'd rather ask who picks this card, what they expect from it, and make that work.</p></div>
+  <h2 class="sub-h">One rework up close: Superposition</h2>
+  <div class="story">
+    <div>
+      <p>People take Superposition for one thing: a Tarot card when they play an Ace in a Straight. In the base game that's a one-off, and only if there's room for the Tarot at that moment.</p>
+      <p>The rework keeps the trigger and the payoff. Instead of a one-off Tarot, it puts a Purple Seal on the Ace, and that Ace makes a Tarot every time you discard it. Same card, finally worth the slot.</p>
+    </div>
+    <div class="jwrap" id="jtoggle">
+      <div class="jtoggle" role="group" aria-label="Version"><button type="button" data-v="0" aria-pressed="false">Base game</button><button type="button" data-v="1" aria-pressed="true">Rebalanced</button></div>
+      <div class="jcard" aria-live="polite"><b>Superposition</b><span class="jlbl">Joker</span><p class="jt"></p><p class="note"></p></div>
+      <div class="jkey"><span><i style="background:#BFE5B2"></i>kept</span><span><i style="background:#F6D77A"></i>changed</span></div>
+    </div>
+  </div>
+  <h2 class="sub-h">A change I walked back</h2>
+  <p class="body">Not every buff landed. Players showed me Straights had become too strong and too consistent, so they went back to the base game's values, along with the Neptune planet card and The Order, a Joker that rewards Straights.</p>
+  <h2 class="sub-h">More changes, same rule</h2>
+  <p class="sub-p">Base game beside rebalanced, with what stayed and what changed marked. Most changes are buffs; nerfs are kept for cards far above their peers.</p>
+  <div class="jvwrap"><div class="live jview bg-slate" id="jv-page" role="region" aria-label="Joker changes in Balatro Rebalanced">
+  <div class="jstage">
+    <div class="jleft">
+      <div class="jsprite"><img class="on" src="assets/jokers/hanging_chad.png" alt="Hanging Chad, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/splash.png" alt="Splash, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/onyx_agate.png" alt="Onyx Agate, Joker card from Balatro" width="142" height="190"><img class="" src="assets/jokers/marble.png" alt="Marble Joker, Joker card from Balatro" width="142" height="190"></div>
+      <div class="jnav"><button class="cnav" type="button" data-d="-1" aria-label="Previous Joker"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="jdots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><button class="cnav" type="button" data-d="1" aria-label="Next Joker"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <div class="jpanels" aria-live="polite"><div class="jpanel on"><p class="jname">Hanging Chad</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Retrigger <span class="ko">first</span> played card used in scoring <span class="ko">2</span> additional times</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p>Retrigger the <span class="ko">first</span> <mark>and <span class="ko">last</span></mark> played card in scoring</p></div></div><div class="jpanel"><p class="jname">Splash</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Every <span class="ko">played card</span> counts in scoring</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p>Every <span class="ko">played card</span> counts in scoring. <mark>Cards that wouldn&#39;t have scored in the original hand trigger an <span class="ko">extra time</span></mark></p></div></div><div class="jpanel"><p class="jname">Onyx Agate</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Played cards with <span class="ks">Club</span> suit give <span class="kr">+7</span> Mult when scored</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p><mark>Retrigger</mark> any played <span class="ks">Clubs</span></p></div></div><div class="jpanel"><p class="jname">Marble Joker</p><span class="jpill old">Base game</span><div class="jdesc old"><p>Adds one <span class="ko">Stone</span> card to the deck when <span class="ko">Blind</span> is selected</p></div><span class="jpill new">Rebalanced</span><div class="jdesc new"><p><mark>On the first hand of each round, turn the <span class="ko">2</span> lowest ranked cards into</mark> <span class="ko">Stone Cards</span></p></div></div></div>
+  </div>
+  <div class="jtags"><p class="jtag on">Still a retrigger Joker, but not as polarizing</p><p class="jtag">Keeps the same niche, with an extra effect</p><p class="jtag">Still the Clubs Joker</p><p class="jtag">Still makes Stone Cards, transforms your deck instead of bloating it</p></div>
+</div></div>
+  <h2 class="sub-h">Making changes visible</h2>
+  <div class="shaderrow"><div class="vid"><video src="media/balatro-shaders.mp4" poster="media/balatro-poster.jpg" autoplay muted loop playsinline width="720" height="594" aria-label="The collection screen: upgraded Tarot cards with an animated purple effect, then the Joker pages with changed cards marked"></video></div><p>Two shaders I wrote in GLSL: an animated effect on upgraded Tarot cards, and a sparkle on every card the mod changed, so players can see what changed at a glance.</p></div>
+</article>
+<nav class="nextp" aria-label="More projects"><a class="go" href="turnabout.html"><span>Next project</span><b>Turnabout Auction</b></a><a class="all" href="index.html#work">All projects</a></nav>
+</main>
+<footer class="wrap"><div class="panel" style="--tint:var(--t-gold)"><h2>Looking for a junior designer?</h2><p>I'm looking for game design, systems design, level design and balance roles, remote or with relocation.</p><div class="links"><a href="mailto:joeabla272@gmail.com">joeabla272@gmail.com</a><a href="Joe_Abla_CV.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/joe-abla">LinkedIn</a><a href="https://github.com/Djoaieuh">GitHub</a><a href="https://djoaieuh.itch.io">itch.io</a></div></div><small>© 2026 Joe Abla. Balatro is a trademark of LocalThunk and Playstack; Joker art is from Balatro by LocalThunk. Balatro Rebalanced is an unofficial fan mod.</small></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfold Escape Design Doc</title>
+ <style>@font-face{font-family:"Recursive";src:url("assets/fonts/recursive-latin-full.woff2") format("woff2-variations"),url("assets/fonts/recursive-latin-full.woff2") format("woff2");font-weight:300 1000;font-style:oblique 0deg 15deg;font-display:swap}</style>
+<style>/* Layout idea: a designer's playtest notebook in colour. Each project lives on
+   its own tinted panel in a Turnabout Auction set colour; cards are drawn the
+   way they look in the game; margin notes are the only "handwritten" voice. */
+:root{
+  --bg:#F3F5F0;
+  --sheet:#FFFFFF;
+  --ink:#1C231F;
+  --muted:#56605A;
+  --rule:#D6DCD2;
+  --link:#0B6E7A;
+  /* Turnabout Auction set colours */
+  --egy:#E6B829; --mum:#BFA2DC; --sam:#E58C8A; --monk:#F08B3D; --arts:#8DD07A; --mkt:#D6DA74; --map:#8DCFEE; --trade:#40BFD0;
+  /* panel tints */
+  --t-gold:#FBF1CF; --t-red:#FBE2DF; --t-sky:#DDF0F9; --t-lilac:#ECE3F7; --t-green:#E3F3DC;
+  --font:"Recursive", "Trebuchet MS", sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;font-variation-settings:"CASL" 0,"MONO" 0;font-variant-numeric:tabular-nums}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.08;text-wrap:balance;font-variation-settings:"CASL" 1,"MONO" 0}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(14px,3.5vw,40px)}
+.hand{font-variation-settings:"CASL" 1,"slnt" -12;color:var(--muted)}
+
+.top{display:flex;align-items:center;gap:22px;padding-block:20px}
+.top .me{font-weight:900;font-size:1.2rem;margin-right:auto;font-variation-settings:"CASL" 1;color:var(--ink);text-decoration:none}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}
+.top a:hover{color:var(--link)}
+.top .mail{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px}
+.top .mail:hover{color:#fff;background:var(--link)}
+@media (max-width:700px){.top .opt{display:none}}
+
+
+.rb{max-width:760px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 80px}
+.rb .back{display:inline-block;margin-bottom:20px;font-weight:700}
+.rb h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900}
+.rb h2{font-size:1.7rem;margin-top:44px;padding-top:18px;border-top:2px solid var(--ink)}
+.rb h3{font-size:1.2rem;margin-top:26px}
+.rb p,.rb li{line-height:1.65}
+.rb p{margin:12px 0}
+.rb table{border-collapse:collapse;width:100%;margin:14px 0;background:var(--sheet);border-radius:12px;overflow:hidden}
+.rb th,.rb td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.rb blockquote{margin:16px 0;background:var(--t-gold);border-left:6px solid var(--egy);border-radius:0 14px 14px 0;padding:6px 18px}
+.rb hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+@media print{.rb .back{display:none}}
+</style><style>
+.rb .title{font-size:clamp(2.4rem,7vw,4rem);font-weight:900;margin-top:4px}
+.rb .eyebrowless{color:var(--muted);font-weight:700;margin:0}
+.rb .by{color:var(--muted);margin-top:6px}
+.rb table{background:var(--t-lilac);border-radius:14px}
+.rb table td{border:0;padding:14px 18px}
+.rb img{border-radius:12px;margin:18px auto 4px;width:100%;height:auto}
+.rb figure{margin:0}
+.rb figcaption,.rb img + p em{color:var(--muted);font-size:.9rem}
+</style></head><body><main class="rb"><a class="back" href="unfold.html">Back to Unfold Escape</a>
+<p class="eyebrowless">Puzzle design breakdown</p>
+<h1 class="title">Unfold Escape</h2>
+<p class="by">Joe Abla, game and level designer</p>
+<h2 id="overview">Overview</h2>
+<p>Unfold Escape is a 3D first-person puzzle escape room set in a
+mysterious magical manor, developed in Unity over 2 weeks as a
+university project. I was responsible for all game design, level design,
+and programming. The visual assets — including the 3D-modeled lamp,
+wall-lamps, and light pots — were created by my collaborator under my
+specific art direction.</p>
+<p>The central mechanic is a fire-transfer system: the player carries a
+lamp and can move fire between it and specific wall-mounted fixtures.
+Depending on where light is placed, parts of the environment appear,
+disappear, or transform — unlocking new paths and revealing hidden
+information.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Core Mechanic:</strong> Transfer fire between your lamp and
+wall-mounted fixtures to reveal hidden paths, trigger environmental
+changes, and solve puzzles.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-philosophy">Design Philosophy</h2>
+<p>The game has no tutorial text. Every mechanic is taught through
+environmental design, visual language, and deliberate spatial
+constraints. The five puzzles follow a deliberate pedagogical arc — each
+introducing a new concept, then testing it:</p>
+<ul>
+<li><p>Puzzle 1 — The Bedroom: Introduce the mechanic (grab light,
+transfer to wall-lamp)</p></li>
+<li><p>Puzzle 2 — Corridor 1: Reinforce + teach the visual grammar
+(which sources are interactive?)</p></li>
+<li><p>Puzzle 3 — The Staircase Room: Expand the mechanic (fire transfer
+enables traversal)</p></li>
+<li><p>Puzzle 4 — Corridor 2: Environmental deduction (darkness reveals
+hidden information)</p></li>
+<li><p>Puzzle 5 — The Final Room: Full mastery test (cross-space logical
+deduction)</p></li>
+</ul>
+<h2 id="visual-language-system">Visual Language System</h2>
+<p>A key design challenge was communicating which light sources the
+player can interact with. Candles appear throughout the manor but cannot
+be used for transfers — only wall-lamps and light pots are
+interactive.</p>
+<p>To solve this without text, I directed my collaborator to design the
+lamp, wall-lamps, and light pots with a shared visual motif: a crescent
+moon and diamond emblem on each fixture. This gives the player a
+learnable visual grammar — once they recognise the emblem, they can
+identify every interactive source in the game on sight.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Design Decision:</strong> The shared crescent moon + diamond
+motif was a deliberate art direction choice. I specifically requested
+that all interactive fixtures look like they came from the same family —
+visually distinct from candles and other non-interactive light
+sources.</td>
+</tr>
+</tbody>
+</table>
+<p>In the blockout, material color reinforced the same distinction:</p>
+<ul>
+<li><p>White — standard neutral surfaces</p></li>
+<li><p>Dark brown — surfaces that respond to the fire-transfer mechanic
+(walls and doors that appear or disappear)</p></li>
+</ul>
+<p><img loading="lazy" src="doc/media/image1.webp"
+style="width:5.20833in;height:3.73958in" /></p>
+<p><em>Full level blockout — isometric overview</em></p>
+<p><img loading="lazy" src="doc/media/image2.webp"
+style="width:5.20833in;height:3.78125in" /></p>
+<p><em>Full level blockout — top-down orthographic (map view)</em></p>
+<p><strong>PUZZLE 1 — THE BEDROOM</strong></p>
+<p><em>Teaching the core mechanic through environmental design — no
+tutorial text</em></p>
+<p><img loading="lazy" src="doc/media/image3.webp"
+style="width:4.375in;height:2.44792in" /></p>
+<p><em>The bedroom — the player's starting room</em></p>
+<h3 id="goal">Goal</h3>
+<p>Grab the lamp. Transfer its light to the wall-lamp. A door appears.
+Walk through it.</p>
+<h3 id="design-intent">Design Intent</h3>
+<p>This room has one job: teach the player what fire transfer is without
+any written instructions. Every spatial decision serves that goal.</p>
+<ul>
+<li><p>The player spawns directly in front of the lamp, already looking
+at it — the "Press E to grab" prompt appears immediately, before the
+player can look away.</p></li>
+<li><p>The room is intentionally small and tightly confined. With
+limited space to move, the player's crosshair will naturally land on the
+wall-lamp, triggering the "Press E to transfer" prompt.</p></li>
+<li><p>Transferring the light causes a door to materialize — instant,
+unambiguous feedback that the mechanic does something
+meaningful.</p></li>
+<li><p>The player also learns what wall-lamps look like here, building
+recognition for every room that follows.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Key Lesson:</strong> Fire transfer makes things appear and
+disappear. Wall-lamps are the fixtures you interact with.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PUZZLE 2 — CORRIDOR 1</strong></p>
+<p><em>Reinforcement + teaching the visual grammar of interactive
+sources</em></p>
+<p><img loading="lazy" src="doc/media/image4.webp"
+style="width:4.375in;height:2.46875in" /></p>
+<p><em>The first corridor — the player's lamp visible at right</em></p>
+<h3 id="goal-1">Goal</h3>
+<p>Walk to the end of the corridor. Deposit your light into the
+wall-lamp. Turn around. Walk through the now-open wall.</p>
+<h3 id="design-intent-1">Design Intent</h3>
+<p>The corridor serves two purposes simultaneously: reinforcing the
+wall-lamp mechanic from puzzle 1, and teaching the player which light
+sources they cannot use.</p>
+<ul>
+<li><p>The wall-lamp at the end of the corridor is the only interactive
+element — and it is visually identical to the one in the bedroom. The
+player begins to build pattern recognition around the crescent moon
+emblem.</p></li>
+<li><p>The corridor is lined with candles throughout. These cannot be
+used for transfers. This is the player's first deliberate exposure to
+non-interactive light sources, placed here specifically to create
+contrast and establish the rule.</p></li>
+<li><p>When the player deposits their light, a sound effect plays,
+prompting them to turn around — where they find the wall behind them has
+vanished.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Key Lesson:</strong> Candles cannot be used. Only fixtures
+bearing the crescent moon emblem are interactive. Sound cues signal
+environmental change.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PUZZLE 3 — THE STAIRCASE ROOM</strong></p>
+<p><em>Expanding the mechanic — fire transfer as a traversal
+tool</em></p>
+<p><img loading="lazy" src="doc/media/image5.webp"
+style="width:4.375in;height:2.4375in" /></p>
+<p><em>The staircase room — central light pot visible on the
+table</em></p>
+<h3 id="goal-2">Goal</h3>
+<p>Use a sequence of paired wall-lamps to make staircases and bridges
+appear and disappear — physically moving through a space that would
+otherwise be impassable.</p>
+<h3 id="design-intent-2">Design Intent</h3>
+<p>Up until this point, fire transfer has toggled things on or off. This
+puzzle introduces a new idea: the mechanic can be used to physically
+traverse the map. The solution is a repeated sequence, and the
+repetition is intentional.</p>
+<ul>
+<li><p>A light pot sits at the center of the room — deliberately
+centered and visually prominent to draw the eye. The player takes its
+light.</p></li>
+<li><p>Placing the light in a wall-lamp causes a staircase to appear.
+The player climbs it.</p></li>
+<li><p>At the top, two wall-lamps are visible — one lit, one dark.
+Taking light from the lit one collapses the staircase. The player
+understands these lamps are linked.</p></li>
+<li><p>Placing the light in the unlit lamp reveals a bridge. The player
+crosses it. The same operation repeats two more times — bridge appears,
+cross, take light, place it elsewhere, next bridge appears.</p></li>
+<li><p>The sequence repeats 3 times deliberately. The first repetition
+teaches the pattern. The second confirms it. By the third, the player
+owns it — they can reason ahead, not just react.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Key Lesson:</strong> Paired wall-lamps are linked. Moving
+fire between them lets you control which structures exist — and time
+your movement around that.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="intended-player-logic">Intended Player Logic</h3>
+<p><em>"If one lamp controls a structure and I can move light between
+lamps, I can decide which structures exist at any moment — and plan my
+movement around that."</em></p>
+<p><strong>PUZZLE 4 — CORRIDOR 2</strong></p>
+<p><em>Environmental deduction — darkness as an information
+layer</em></p>
+<p><img loading="lazy" src="doc/media/image6.webp"
+style="width:4.375in;height:2.4375in" /></p>
+<p><em>Corridor 2 in darkness — glowing footsteps lead toward the
+painting</em></p>
+<h3 id="goal-3">Goal</h3>
+<p>Deposit your light in the wall-lamp at the end of the corridor.
+Follow the glowing footsteps that appear in the darkness. Walk through
+the painting they lead to.</p>
+<h3 id="design-intent-3">Design Intent</h3>
+<p>This corridor introduces a new idea: darkness is not just an obstacle
+— it is an information layer. Clues that are invisible in light become
+visible in darkness.</p>
+<ul>
+<li><p>When the player deposits their light, the corridor goes dark.
+Glowing footsteps appear on the floor — a new visual language the player
+has not seen before.</p></li>
+<li><p>The footsteps lead toward a painting on the wall and stop
+directly in front of it. The player must make a deduction: the footsteps
+point here, and stop here, for a reason.</p></li>
+<li><p>The painting is a passage. Walking into it advances the player to
+the final room.</p></li>
+<li><p>This puzzle also plants a key idea for puzzle 5: hidden
+information only becomes visible when light is removed from a
+space.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Key Lesson:</strong> Darkness reveals what light conceals.
+Glowing footsteps are a guidance system — follow them and trust what
+they point to.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PUZZLE 5 — THE FINAL ROOM</strong></p>
+<p><em>Full mastery — cross-space logical deduction</em></p>
+<p><img loading="lazy" src="doc/media/image7.webp"
+style="width:4.375in;height:2.45833in" /></p>
+<p><em>The final door — three chains, three empty wall-lamps</em></p>
+<h3 id="setup">Setup</h3>
+<p>The final door is sealed by three chains, each removed by filling one
+of three empty wall-lamps. The player already carries one light source.
+They need two more — one hidden in each of two side rooms connected by
+windows.</p>
+<h3 id="the-core-design-principle">The Core Design Principle</h3>
+<p>Each room's solution is only visible from the other room. The player
+must observe, retain information, move to a new space, and act — a pure
+deduction loop across two connected environments.</p>
+<h3 id="room-a-stare-at-the-painting">Room A — "Stare at the
+Painting"</h3>
+<p><img loading="lazy" src="doc/media/image8.webp"
+style="width:4.375in;height:2.44792in" /></p>
+<p><em>View from Room A — Room B in darkness through the window,
+footsteps and BLOW text visible</em></p>
+<ul>
+<li><p>Standing in Room A, the player can see Room B through a
+window.</p></li>
+<li><p>Room B is plunged into darkness from this angle, making glowing
+footsteps on the floor visible — leading to a specific spot. The words
+BLOW BLOW BLOW are written on the walls.</p></li>
+<li><p>BLOW is written three times because there are three candles to
+extinguish. The repetition is a direct numerical cue.</p></li>
+<li><p>The clue for Room A itself is not visible from inside Room A —
+the player must go to Room B to discover it.</p></li>
+</ul>
+<h3 id="room-b-stand-and-blow-out-the-candles">Room B — "Stand and Blow
+Out the Candles"</h3>
+<p><img loading="lazy" src="doc/media/image9.webp"
+style="width:4.375in;height:2.4375in" /></p>
+<p><em>View from Room B — Room A in darkness, the word STARE glowing on
+the painting's face</em></p>
+<ul>
+<li><p>Standing in Room B, the player can see Room A through a
+window.</p></li>
+<li><p>Room A is in darkness from this vantage point. The word STARE
+glows on the face of the painting on the wall opposite.</p></li>
+<li><p>This is the only place from which Room A's clue is visible. The
+player must carry this information back to Room A and act on
+it.</p></li>
+<li><p>Standing still and staring at the painting in Room A for 3
+seconds triggers the solution — a light source is revealed.</p></li>
+<li><p>Room B's solution — standing on the marked spot and blowing out 3
+candles — is deduced from the clues seen through the window while
+standing in Room A.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Deduction Loop:</strong> Room A's clue is only visible from
+Room B. Room B's clue is only visible from Room A. The player must
+observe from one space, move to another, and act — twice.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="playtesting-iteration">Playtesting &amp; Iteration</h3>
+<p>Post-submission playtesting revealed that one or two players missed
+the windows connecting the rooms — and therefore never saw the
+cross-room clues. The issue was visibility: the windows were too small
+and the wall text too subtle to catch from the doorway.</p>
+<p>With more time I would have addressed this in two ways:</p>
+<ul>
+<li><p>Increase the window size to make the opposite room more
+immediately visible upon entry.</p></li>
+<li><p>Add a pulsating glow or flicker to the wall text — something that
+catches peripheral vision without breaking the atmospheric
+tone.</p></li>
+</ul>
+<p><em>Every other tester solved the puzzle without intervention,
+suggesting the core logic was sound. The failure point was purely visual
+visibility, not puzzle structure.</em></p>
+<h2 id="summary">Summary</h2>
+<p>Unfold Escape's five puzzles form an unspoken curriculum — each room
+building on the last until the player arrives at the final challenge
+equipped with everything they need. The design prioritized:</p>
+<ul>
+<li><p>Environmental teaching over written instructions — every mechanic
+is communicated through space, not text</p></li>
+<li><p>A learnable visual grammar — the crescent moon emblem as a
+consistent signal for interactivity</p></li>
+<li><p>Deliberate repetition — the staircase sequence repeats 3 times so
+the player truly internalizes the pattern</p></li>
+<li><p>Darkness as an information layer — hidden clues only revealed
+when the player removes light</p></li>
+<li><p>Cross-space logical deduction — the final puzzle as a genuine
+deduction exercise across two connected rooms</p></li>
+</ul>
+<p><em>Joe Abla — joeabla272@gmail.com</em></p>
+
+</main></body></html>

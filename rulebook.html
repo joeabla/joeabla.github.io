@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnabout Auction Rulebook</title>
+ <style>@font-face{font-family:"Recursive";src:url("assets/fonts/recursive-latin-full.woff2") format("woff2-variations"),url("assets/fonts/recursive-latin-full.woff2") format("woff2");font-weight:300 1000;font-style:oblique 0deg 15deg;font-display:swap}</style>
+<style>/* Layout idea: a designer's playtest notebook in colour. Each project lives on
+   its own tinted panel in a Turnabout Auction set colour; cards are drawn the
+   way they look in the game; margin notes are the only "handwritten" voice. */
+:root{
+  --bg:#F3F5F0;
+  --sheet:#FFFFFF;
+  --ink:#1C231F;
+  --muted:#56605A;
+  --rule:#D6DCD2;
+  --link:#0B6E7A;
+  /* Turnabout Auction set colours */
+  --egy:#E6B829; --mum:#BFA2DC; --sam:#E58C8A; --monk:#F08B3D; --arts:#8DD07A; --mkt:#D6DA74; --map:#8DCFEE; --trade:#40BFD0;
+  /* panel tints */
+  --t-gold:#FBF1CF; --t-red:#FBE2DF; --t-sky:#DDF0F9; --t-lilac:#ECE3F7; --t-green:#E3F3DC;
+  --font:"Recursive", "Trebuchet MS", sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;font-variation-settings:"CASL" 0,"MONO" 0;font-variant-numeric:tabular-nums}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.08;text-wrap:balance;font-variation-settings:"CASL" 1,"MONO" 0}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(14px,3.5vw,40px)}
+.hand{font-variation-settings:"CASL" 1,"slnt" -12;color:var(--muted)}
+
+.top{display:flex;align-items:center;gap:22px;padding-block:20px}
+.top .me{font-weight:900;font-size:1.2rem;margin-right:auto;font-variation-settings:"CASL" 1;color:var(--ink);text-decoration:none}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}
+.top a:hover{color:var(--link)}
+.top .mail{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px}
+.top .mail:hover{color:#fff;background:var(--link)}
+@media (max-width:700px){.top .opt{display:none}}
+
+
+.rb{max-width:760px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 80px}
+.rb .back{display:inline-block;margin-bottom:20px;font-weight:700}
+.rb h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900}
+.rb h2{font-size:1.7rem;margin-top:44px;padding-top:18px;border-top:2px solid var(--ink)}
+.rb h3{font-size:1.2rem;margin-top:26px}
+.rb p,.rb li{line-height:1.65}
+.rb p{margin:12px 0}
+.rb table{border-collapse:collapse;width:100%;margin:14px 0;background:var(--sheet);border-radius:12px;overflow:hidden}
+.rb th,.rb td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.rb blockquote{margin:16px 0;background:var(--t-gold);border-left:6px solid var(--egy);border-radius:0 14px 14px 0;padding:6px 18px}
+.rb hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+@media print{.rb .back{display:none}}
+</style></head><body><main class="rb"><a class="back" href="turnabout.html">Back to Turnabout Auction</a>
+<h1 id="turnabout-auction">Turnabout Auction</h1>
+<h3 id="the-official-rulebook">The Official Rulebook</h3>
+<p><em>Version 0.2. See the Changelog for what changed.</em></p>
+<h2 id="welcome-to-turnabout-auction">Welcome to Turnabout Auction</h2>
+<p>You are a dealer at the most exclusive auction house in history. Your
+table is piled high with treasures from across the ages: some priceless,
+some cursed, a few outright fakes.</p>
+<p>Your job is simple: <strong>sell artefacts, make money, and finish
+the game with more gold than anyone else.</strong></p>
+<p>The game lasts <strong>5 turns</strong>. Each turn you'll draw
+artefacts, haggle (and bluff) with the other dealers, then sell your
+best pieces to the auction house. After the fifth sale, the richest
+dealer wins.</p>
+<ul>
+<li><strong>Players:</strong> 3 or more. You need one more Era than
+there are players, so with the current 5 Eras you can play with up to 4.
+Each new Era adds room for one more player.</li>
+<li><strong>Game length:</strong> 5 turns</li>
+</ul>
+<hr />
+<h2 id="what-you-need">What You Need</h2>
+<ul>
+<li><strong>Artefact cards</strong>, organized into
+<strong>Eras</strong>. Each game uses <strong>as many Eras as there are
+players</strong> + 1.</li>
+<li>A few artefacts that belong to <strong>no Era</strong>. They're
+always part of the deck.</li>
+<li><strong>Gold</strong>: coins or tokens. Each player starts with 200,
+and the rest forms the bank (the auction house).</li>
+<li>Something to keep track of the current turn (a die, a token, a scrap
+of paper).</li>
+</ul>
+<hr />
+<h2 id="meet-the-artefacts">Meet the Artefacts</h2>
+<p>Every card is an artefact, and every artefact has the same five
+pieces of information:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>What the artefact is</td>
+</tr>
+<tr class="even">
+<td><strong>Era</strong></td>
+<td>The period of history it comes from</td>
+</tr>
+<tr class="odd">
+<td><strong>Set</strong></td>
+<td>The collection it belongs to</td>
+</tr>
+<tr class="even">
+<td><strong>Base value</strong></td>
+<td>What it sells for with no effects or bonuses at all</td>
+</tr>
+<tr class="odd">
+<td><strong>Text</strong></td>
+<td>The artefact's special effect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eras-and-sets">Eras and Sets</h3>
+<p>Artefacts are organized into <strong>Eras</strong>, and every Era is
+made up of <strong>3 Sets</strong>. Think of an Era as a time period and
+a Set as a themed collection within it.</p>
+<p>Some artefacts belong to <strong>no Era and no Set</strong> (their
+card says <em>N/A</em>). Their text explains everything you need to know
+about them.</p>
+<p>New Eras will keep appearing over time. Everything in this rulebook
+works for <strong>any Era</strong>, including ones you haven't met yet.
+If you ever wonder how a card works, check <em>Reading Card Text</em>
+near the end.</p>
+<h3 id="base-value-vs.-sell-value">Base value vs. sell value</h3>
+<p>Two terms you'll see constantly:</p>
+<ul>
+<li><strong>Base value</strong> is the number printed on the card. A few
+effects can change it ("steal 30 base value").</li>
+<li><strong>Sell value</strong> is what the card actually earns when
+sold, after every effect has been applied. Effects can add to it, take
+from it, multiply it, or even wipe it out.</li>
+</ul>
+<hr />
+<h2 id="setup">Setup</h2>
+<ol type="1">
+<li><strong>Choose the Eras.</strong> Use <strong>as many Eras as there
+are players + 1</strong>: 4 players means 5 Eras, 6 players means 7
+Eras, and so on. <strong>The players choose</strong> which Eras to play
+together. This keeps the deck full no matter how many people are
+playing.</li>
+<li><strong>Build the deck.</strong> Shuffle all the cards from the
+chosen Eras, <strong>plus every no-Era card</strong>, into one deck. Put
+it in the middle of the table and leave room next to it for a discard
+pile.</li>
+<li>Give each player <strong>200 gold</strong>. The rest is the
+bank.</li>
+<li>Set your turn tracker to <strong>Turn 1</strong>.</li>
+<li>That's it. Start playing!</li>
+</ol>
+<hr />
+<h2 id="your-table-display-and-reserve">Your Table: Display and
+Reserve</h2>
+<p>Every artefact you own is in one of two places.</p>
+<h3 id="display-public">Display (public)</h3>
+<p>Cards on your display are <strong>face up for everyone to
+see</strong>. There's no limit to how many you can have on display.</p>
+<h3 id="reserve-private">Reserve (private)</h3>
+<p>Cards in your reserve are <strong>hidden</strong>: only you can see
+them. Keep them face down in front of you. Your reserve can hold
+<strong>up to 4 artefacts</strong>.</p>
+<p>Everyone can see <strong>how many</strong> cards are in your reserve,
+just not <strong>what</strong> they are. Your <strong>gold</strong> is
+public too.</p>
+<h3 id="your-hand">Your hand</h3>
+<p>Your <strong>hand</strong> is every artefact you own: your
+<strong>reserve and your display combined</strong>. When a card mentions
+your hand, it means all of these artefacts, hidden or not.</p>
+<p>Artefacts you put down to sell leave your hand (see <em>Phase 3:
+Sell</em>).</p>
+<h3 id="the-rules-of-moving-cards">The rules of moving cards</h3>
+<ul>
+<li>When you get a new card, you choose whether it goes to your
+<strong>reserve</strong> or your <strong>display</strong>.</li>
+<li>During the trading phase, you can move a card from your
+<strong>reserve to your display</strong> at any time, this is also
+referred as ''revealing'' the card.</li>
+<li>A card on your display can <strong>never</strong> go back into your
+reserve.</li>
+</ul>
+<hr />
+<h2 id="a-turn-at-a-glance">A Turn at a Glance</h2>
+<p>Every turn has three phases, always in this order:</p>
+<ol type="1">
+<li><strong>Draw</strong>: refill your artefacts and decide what to
+hide.</li>
+<li><strong>Trade</strong>: wheel, deal and bluff.</li>
+<li><strong>Sell</strong>: cash in your artefacts at the auction
+house.</li>
+</ol>
+<hr />
+<h2 id="phase-1-draw">Phase 1: Draw</h2>
+<p>At the start of each turn, draw artefacts from the deck <strong>until
+you hold 9 artefacts in total</strong> (display and reserve combined).
+Draw them <strong>all at once</strong>, look at them, and then decide
+where each one goes.</p>
+<ul>
+<li>Already holding 3? Draw 6.</li>
+<li>Already holding 9 or more? Draw nothing.</li>
+<li>It's turn 1 and you have nothing? Draw 9.</li>
+</ul>
+<p>Then place your new cards:</p>
+<ul>
+<li>Put <strong>up to 4</strong> in your reserve (as long as there's
+room).</li>
+<li>Everything else goes on your <strong>display</strong>, face up.</li>
+</ul>
+<p><strong>Example:</strong> It's turn 3. Last turn you kept 2 cards in
+your reserve and 3 on your display, so you hold 5. You draw 4 cards to
+reach 9. Your reserve has room for 2 more, so you can hide up to 2 of
+the new cards. The rest go on display.</p>
+<p>If your reserve is already full, every new card goes on display. No
+choice involved.</p>
+<hr />
+<h2 id="phase-2-trade">Phase 2: Trade</h2>
+<p>Now the fun part. Talk to each other. Make deals. Lie if you have
+to.</p>
+<p>You can trade <strong>any artefact from your display or
+reserve</strong>, plus gold. A trade can be anything both players agree
+on:</p>
+<ul>
+<li>Card for card</li>
+<li>Card for gold</li>
+<li>Card and gold for a card</li>
+<li>Several cards for several cards</li>
+<li>A pure gold trade</li>
+<li>…or anything else you can come up with</li>
+</ul>
+<p>There's no turn order in this phase. Anyone can approach anyone at
+any time.</p>
+<h3 id="trading-rules">Trading rules</h3>
+<ul>
+<li>A trade is between <strong>two players</strong>.</li>
+<li>A trade is <strong>final</strong> once both sides have handed over
+what they agreed on. Only what changes hands <em>right now</em> counts:
+no IOUs, no promises of future payment.</li>
+<li>A card you receive <strong>face up</strong> goes on your
+<strong>display</strong>.</li>
+<li>A card you receive <strong>face down</strong> goes in your
+<strong>reserve</strong>.</li>
+<li>There's no time limit.</li>
+</ul>
+<h3 id="buying-face-down-cards">Buying face-down cards</h3>
+<p>You're allowed to buy a card <strong>without seeing it</strong>. The
+seller hands it over face down.</p>
+<p>There are two rules:</p>
+<ol type="1">
+<li><strong>Your reserve must have room.</strong> A face-down card goes
+straight into your reserve, so if your reserve is full, you can't buy
+one. (Tip: reveal one of your reserve cards to your display first to
+make space.)</li>
+<li><strong>The seller is allowed to lie</strong> about what the card
+is. Bluffing, bragging and bargaining are all part of the game. Buyer
+beware!</li>
+</ol>
+<h3 id="abilities-you-can-use-while-trading">Abilities you can use while
+trading</h3>
+<p>Some artefacts have effects that work <strong>during the trading
+phase</strong>. Their text says so. You can use them whenever you like
+during this phase.</p>
+<p>If an effect is triggered by a trade, it happens <strong>the moment
+the trade is completed</strong>.</p>
+<h3 id="first-trade-commission">First Trade Commission</h3>
+<p>The auction house rewards the first dealers to get the market moving.
+The <strong>first trade of each turn</strong> earns a commission.
+<strong>Both players</strong> in that trade receive gold from the
+bank:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Turn</th>
+<th>Commission (each)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>50 gold</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>100 gold</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>150 gold</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>200 gold</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>250 gold</td>
+</tr>
+</tbody>
+</table>
+<p>(That's <strong>50 × the turn number</strong>.) A trade of pure gold
+counts.</p>
+<p>Trades happen one at a time. If there's any dispute about which trade
+came first, <strong>the table decides</strong>.</p>
+<p>Some artefacts care about whether you took part in the first trade of
+the turn, so remember who made it!</p>
+<h3 id="ending-the-phase">Ending the phase</h3>
+<p>When every player says they're done trading, the phase is over.</p>
+<hr />
+<h2 id="phase-3-sell">Phase 3: Sell</h2>
+<p>This is where you make your money. Everyone sells <strong>at the same
+time</strong>, in secret, so choose wisely.</p>
+<h3 id="step-1-choose-what-to-sell">Step 1: Choose what to sell</h3>
+<p>Decide which artefacts you want to sell. You can pick from your
+<strong>display</strong> and from your <strong>reserve</strong>. There's
+no difference between the two, except that your reserve cards are hidden
+until now.</p>
+<p>There's <strong>no limit to how many artefacts you can sell</strong>.
+But there <em>is</em> a limit to how many Sets they can come from:</p>
+<blockquote>
+<h3 id="the-two-set-rule">⚠️ The Two-Set Rule</h3>
+<p><strong>You may sell artefacts from at most 2 different Sets in the
+same sale.</strong></p>
+</blockquote>
+<p><strong>Example:</strong> Say you hold artefacts from Sets A, B and
+C. You can sell 3 cards from Set A <em>and</em> 2 cards from Set B. But
+you can't add a single card from Set C.</p>
+<p>Your sale is therefore made of <strong>at most two groups</strong>,
+one for each Set you're selling from. Each group is also what a card
+means when it talks about "a set of N artefacts" or the sets you are
+selling (see <em>Reading Card Text</em>).</p>
+<p>This is also the moment to do everything that changes <em>what</em>
+you're selling. All of these are decided now, before anything is
+revealed:</p>
+<ul>
+<li>Storing artefacts inside other artefacts</li>
+<li>Attaching artefacts to other artefacts</li>
+<li>Choosing what a copying artefact copies</li>
+</ul>
+<p>Place the cards you've chosen face down in front of you. From now on
+they are <strong>no longer part of your hand</strong>, your reserve or
+your display.</p>
+<h3 id="step-2-reveal">Step 2: Reveal</h3>
+<p>Once <strong>everyone</strong> has chosen, all players <strong>flip
+their cards at the same time</strong>.</p>
+<p>The sale is <strong>simultaneous</strong>: you can't wait to see what
+the others are selling and change your mind. Once it's decided, it's
+decided.</p>
+<h3 id="step-3-calculate">Step 3: Calculate</h3>
+<p>Go around the table, one player at a time. On your turn,
+<strong>first resolve every effect that says "When you sell this
+artefact" or "When selling this artefact", then every effect that
+changes a base value</strong>, before working out any sell value. (For
+example, artefacts destroyed this way already count for the Devouring
+Idol.) Then:</p>
+<ol type="1">
+<li>Go through each card you sold and announce its effect.</li>
+<li>Work out its sell value (see below).</li>
+<li>Add everything up and <strong>take that much gold from the
+bank</strong>.</li>
+</ol>
+<p>Everyone is welcome to check your maths, and everyone should!</p>
+<h3 id="step-4-clean-up">Step 4: Clean up</h3>
+<p>Every artefact you sold goes to the <strong>discard
+pile</strong>.</p>
+<h3 id="how-to-work-out-a-sell-value">How to work out a sell value</h3>
+<p>For each artefact:</p>
+<ol type="1">
+<li><strong>Start with its base value.</strong></li>
+<li><strong>Add and subtract</strong> every flat bonus and penalty
+("gain 20 sell value", "loses 50 sell value").</li>
+<li><strong>Then apply multipliers</strong> ("double", "triple",
+"multiplied by 0") to the result. That's what <em>final sell value</em>
+means.</li>
+<li>A sell value <strong>can never be below 0</strong>.</li>
+</ol>
+<p>If an artefact gets several multipliers, they stack by multiplying:
+doubled twice is ×4.</p>
+<p><strong>Example:</strong> An artefact has a base value of 30 and says
+"double this artefact's final sell value". Two other artefacts in your
+sale give it +10 and +20.</p>
+<ul>
+<li>30 + 10 + 20 = 60</li>
+<li>Then double it: <strong>120</strong></li>
+</ul>
+<p>Some artefacts say their sell value <strong>cannot be
+modified</strong>. Nothing can add to, subtract from or multiply it, so
+it always sells for exactly its base value.</p>
+<h3 id="when-conditions-are-checked">When conditions are checked</h3>
+<p>Some cards care about what you're holding: whether your reserve is
+empty, whether you have cards on your display, how much gold you have
+compared to others.</p>
+<p>All of these are checked <strong>when the sales are revealed</strong>
+(Step 2), together with conditions about <em>what you're selling</em>.
+By then, the artefacts you're selling have left your hand: only the
+artefacts you kept count as being in your reserve, on your display or in
+your hand.</p>
+<p><strong>Example:</strong> You have 2 cards in your reserve, the Sun
+Disk and the Sacrificial Bowl, and nothing else. You sell both. When the
+sale is revealed, your reserve and your hand are empty, so both of their
+conditions are met.</p>
+<hr />
+<h2 id="end-of-the-turn">End of the Turn</h2>
+<ul>
+<li>Everything you sold is in the discard pile.</li>
+<li>Everything you didn't sell <strong>stays exactly where it
+is</strong>: display cards stay on display, reserve cards stay in
+reserve.</li>
+<li>Move the turn tracker forward and start the next turn with the Draw
+phase.</li>
+</ul>
+<hr />
+<h2 id="winning-the-game">Winning the Game</h2>
+<p>After the <strong>Sell phase of Turn 5</strong>, the game is over.
+The player with the <strong>most gold wins</strong>.</p>
+<p>Artefacts you didn't sell are worth nothing. Sell them while you
+can!</p>
+<p>If two or more players end with the same amount of gold, <strong>it's
+a tie</strong> and they share the win.</p>
+<hr />
+<h2 id="reading-card-text-any-era">Reading Card Text (Any Era)</h2>
+<p>Every Era works with the same rules. Here's how to read what's on a
+card, no matter which Era it comes from.</p>
+<h3 id="when-effects-happen">When effects happen</h3>
+<p>Unless a card says otherwise, its effect <strong>only activates when
+you sell it</strong>. An artefact sitting in your reserve or on your
+display does nothing.</p>
+<p>Some cards say exactly when they work ("During the trading phase…",
+"At the start of next turn…", "If this artefact is ever put on
+display…"). Those do their thing at the time they describe.</p>
+<p>If an effect says <strong>"you can"</strong>, it's optional. If it
+doesn't, it's mandatory.</p>
+<h3 id="this-artefact-and-other">"This artefact" and "other"</h3>
+<ul>
+<li><strong>"This artefact"</strong> is the card itself.</li>
+<li><strong>"Other artefacts"</strong> never includes the card
+itself.</li>
+<li><strong>"Artefacts"</strong>, <strong>"all artefacts"</strong> or
+<strong>"each artefact"</strong> does include it.</li>
+</ul>
+<h3 id="your-hand-1">"Your hand"</h3>
+<p>Your hand is your <strong>reserve and your display combined</strong>
+(see <em>Your Table: Display and Reserve</em>). "From your hand" means
+from either one. Artefacts you are selling are <strong>not</strong> in
+your hand.</p>
+<h3 id="your-artefacts">"Your artefacts"</h3>
+<p>When a card talks about "your artefacts", "all artefacts", "all your
+artefacts" or "each artefact", it only means <strong>the artefacts you
+are selling this turn</strong>. Nothing else is ever counted.</p>
+<h3 id="base-value">"Base value"</h3>
+<p>This is the number <strong>printed</strong> on the card, changed only
+by effects that say they change the <strong>base value</strong> (like
+"steal 30 base value"). Effects that change the sell value never change
+the base value.</p>
+<p>Base value changes happen before any sell value is worked out (see
+<em>Step 3: Calculate</em>), so cards that check base values (like the
+Mummy's Collar) see the changed values. When two artefacts gain each
+other's base value, both use the base values from before that
+exchange.</p>
+<h3 id="gaining-losing-and-multiplying">Gaining, losing and
+multiplying</h3>
+<ul>
+<li><strong>Gain / give / add X sell value</strong> is a flat
+bonus.</li>
+<li><strong>Loses X sell value</strong> is a flat penalty.</li>
+<li><strong>Double / triple / multiplied by</strong> is a
+multiplier.</li>
+<li>Every time an effect gives an artefact sell value counts as
+<strong>one gain</strong>. When a card gives sell value
+<strong>again</strong>, or gives <strong>another</strong> amount, that's
+a second, separate gain. This matters for cards that react to gains,
+like Cleopatra's Jewelry Box.</li>
+</ul>
+<p>Flat changes always come first, multipliers always come last. See
+<em>How to work out a sell value</em>.</p>
+<h3 id="ties">Ties</h3>
+<p>If a card asks whether you have the most, least, highest or lowest of
+something, and you're tied, <strong>the tie goes in your favor</strong>.
+You count as having it.</p>
+<h3 id="counting-artefacts-from-a-set">Counting artefacts from a
+Set</h3>
+<p>When a card counts artefacts <strong>from a Set</strong> ("exactly 3
+artefacts from The Arts Set", "3 or more artefacts from the Curse of the
+Serpent Set"), it counts the artefacts <strong>in your sale</strong>
+that belong to that Set.</p>
+<p>Stored and attached artefacts (see below) count too: they keep their
+own Set, even though they don't count toward the Two-Set Rule.</p>
+<h3 id="a-set-of-n-artefacts">"A set of N artefacts"</h3>
+<p>When a card talks about selling <strong>"a set of N
+artefacts"</strong> or about the sets you are selling, it means one of
+the two groups in your sale (see <em>The Two-Set Rule</em>). "A set of N
+artefacts" is a group containing <strong>exactly N
+artefacts</strong>.</p>
+<p>Normally that means N artefacts from the same Set. But stored and
+attached cards (see below) join the group of the artefact they're stored
+in or attached to, so a group can end up containing artefacts from
+different Sets.</p>
+<h3 id="obtained">Obtained</h3>
+<p>You <strong>obtain</strong> a card the moment you <strong>draw
+it</strong> or <strong>receive it in a trade</strong>.</p>
+<p>If a card cares whether you got it <strong>by trade</strong>, that
+stays true for as long as you own it, unless the card says "this
+turn".</p>
+<h3 id="putting-a-card-on-display">Putting a card on display</h3>
+<p>A card is <strong>put on display</strong> whenever it moves from your
+reserve to your display. A card you draw or receive straight onto your
+display counts too. If a card reacts to being put on display, it reacts
+every time.</p>
+<p>Watch out for cards that punish being put on display. That's what
+face-down trades are for.</p>
+<h3 id="revealing">Revealing</h3>
+<p>To <strong>reveal</strong> an artefact is to move it from your
+<strong>reserve</strong> to your <strong>display</strong>. Only that
+move counts:</p>
+<ul>
+<li>A card you draw or receive straight onto your display is
+<strong>not</strong> revealed: it was never in your reserve.</li>
+<li>Showing the artefacts you're selling in the Sell phase (<em>Step 2:
+Reveal</em>) is <strong>not</strong> revealing them: they leave your
+reserve for your sale, not for your display.</li>
+<li>A card that another effect forces from your reserve onto your
+display <strong>is</strong> revealed.</li>
+</ul>
+<p>A revealed artefact has also been <em>put on display</em>, so cards
+that react to either one both react.</p>
+<h3 id="destroy-and-discard">Destroy and discard</h3>
+<p><strong>Destroying</strong> a card is the same as discarding it: it
+goes to the <strong>discard pile</strong>.</p>
+<h3 id="drawing-extra-cards">Drawing extra cards</h3>
+<p>When a card says you <strong>draw an extra artefact</strong> at the
+start of next turn, you do your normal draw (up to 9) and then draw that
+many additional cards. You can end up with more than 9 artefacts. The
+reserve limit still applies.</p>
+<p>If an effect says you <strong>cannot draw</strong>, that includes
+<strong>extra draws</strong> too.</p>
+<h3 id="changing-the-reserve-limit">Changing the reserve limit</h3>
+<p>Some effects may temporarily raise your reserve limit. At the
+<strong>end of that turn's Sell phase</strong>, if you have more cards
+in reserve than the normal limit, you must choose cards to <strong>put
+on display</strong> until you're back at the limit.</p>
+<h3 id="storing">Storing</h3>
+<p>Some artefacts let you <strong>store</strong> other artefacts inside
+them. They show it with the <em>Container</em> keyword (see
+<em>Keywords</em>), which tells you how many cards fit. The card also
+tells you if the stored cards <strong>lose their effects</strong>.</p>
+<ul>
+<li>Stored cards are chosen in Step 1 of the sale.</li>
+<li>Stored cards <strong>don't count</strong> toward the Two-Set Rule.
+Only the artefact that holds them does. They join its group.</li>
+<li>Stored cards <strong>are sold</strong> with it: they earn their own
+value, they count as artefacts in your sale, and they <strong>receive
+bonuses from other cards</strong>, just not from their own effect if
+they've lost it.</li>
+<li>A container <strong>can't store another container</strong> (an
+artefact with the <em>Container</em> keyword).</li>
+</ul>
+<h3 id="attaching">Attaching</h3>
+<p>Some artefacts can be <strong>attached</strong> to another artefact.
+They show it with the <em>Attachment</em> keyword (see
+<em>Keywords</em>).</p>
+<ul>
+<li>Attached cards are chosen in Step 1 of the sale.</li>
+<li>Attached cards <strong>don't count</strong> toward the Two-Set Rule.
+Only the artefact they're attached to does. They join its group.</li>
+<li>Attached cards <strong>are sold</strong> with it: they earn their
+own value and count as artefacts in your sale.</li>
+<li>An artefact can only have <strong>1 attachment</strong> at a
+time.</li>
+</ul>
+<h3 id="counting-as-several-artefacts">Counting as several
+artefacts</h3>
+<p>Some artefacts <strong>count as several artefacts at once</strong>.
+While being sold, they count as that many artefacts for every effect:
+counting artefacts, giving bonuses to each artefact, and so on. Each of
+those counts <strong>receives bonuses separately</strong>.</p>
+<h3 id="copying">Copying</h3>
+<p>Some artefacts <strong>copy</strong> another artefact. It must copy
+an artefact <strong>you are selling in the same sale</strong>, chosen in
+Step 1. The copy becomes that artefact <strong>in every way</strong>
+(name, Era, Set, base value and text) for the sale.</p>
+<h3 id="choices">Choices</h3>
+<p>Whenever a card says "of your choice", you make that choice when you
+<strong>calculate</strong> your sale, in Step 3. (Choices that change
+<em>what</em> you're selling, like storing, attaching and copying, are
+made earlier, in Step 1.)</p>
+<h3 id="next-turn-and-last-turn">"Next turn" and "last turn"</h3>
+<p><strong>Turn 5 is the last turn.</strong> Effects that say "next
+turn" do nothing when they happen on Turn 5, because there is no next
+turn.</p>
+<p>Some effects (like the Eclipse Stone) make last-turn effects work on
+an earlier turn. That doesn't end the game, and "next turn" effects
+still happen.</p>
+<hr />
+<h2 id="keywords">Keywords</h2>
+<p>Some cards have a <strong>keyword</strong>, shown above their text: a
+short label that replaces a common rule, to keep card text short. A
+keyword works exactly like the rule it stands for. The rest of the
+card's text then says what the artefact does.</p>
+<h3 id="attachment-x">Attachment: X</h3>
+<p>This artefact can be <strong>attached</strong> to another artefact
+(see <em>Attaching</em>). <strong>X</strong> says which artefacts it can
+be attached to:</p>
+<ul>
+<li><strong>Attachment: Any</strong> means any other artefact.</li>
+<li><strong>Attachment: <em>Era</em></strong> (e.g. <em>Attachment:
+Egyptian</em>) means any other artefact from that Era.</li>
+<li><strong>Attachment: <em>Set</em></strong> (e.g. <em>Attachment: God
+of the Sun</em>) means any other artefact from that Set.</li>
+</ul>
+<h3 id="container-n">Container: N</h3>
+<p>You can <strong>store</strong> up to <strong>N</strong> other
+artefacts from any Set inside this artefact (see <em>Storing</em>).
+Stored artefacts keep their effects unless the card says otherwise.</p>
+<h3 id="several-keywords">Several keywords</h3>
+<p>A card can have more than one keyword, separated by a comma (e.g.
+<em>Attachment: Any, Container: 1</em>). Each one works on its own.</p>
+<hr />
+<h2 id="quick-reference">Quick Reference</h2>
+<ul>
+<li><strong>Starting gold:</strong> 200</li>
+<li><strong>The deck:</strong> one Era per player + 1, plus all the
+no-Era cards</li>
+<li><strong>Artefacts held:</strong> draw until you hold 9, all at
+once</li>
+<li><strong>Reserve:</strong> up to 4 hidden artefacts (reserve →
+display is allowed, display → reserve never)</li>
+<li><strong>Hand:</strong> your reserve and your display combined</li>
+<li><strong>Public information:</strong> your display, your gold and the
+number of cards in your reserve</li>
+<li><strong>Face-down purchases:</strong> your reserve must have room,
+and the seller may lie</li>
+<li><strong>First Trade Commission:</strong> 50 × the turn number, for
+both players in the first trade</li>
+<li><strong>Selling:</strong> any number of artefacts, from <strong>at
+most 2 Sets</strong>, revealed simultaneously</li>
+<li><strong>Sell value:</strong> base value → flat bonuses and penalties
+→ multipliers, never below 0</li>
+<li><strong>Conditions about what you hold:</strong> checked when the
+sales are revealed (artefacts being sold no longer count as held)</li>
+<li><strong>Ties:</strong> they go in your favor</li>
+<li><strong>Game length:</strong> 5 turns</li>
+<li><strong>Winner:</strong> the player with the most gold after Turn
+5's sales (a tie is a shared win)</li>
+</ul>
+<p><strong>Turn order:</strong></p>
+<ol type="1">
+<li><strong>Draw</strong> up to 9 and place your cards (reserve or
+display)</li>
+<li><strong>Trade</strong> with the other players</li>
+<li><strong>Sell</strong> to the auction house (choose in secret, reveal
+together, calculate, collect gold, send sold cards to the discard
+pile)</li>
+</ol>
+
+</main></body></html>

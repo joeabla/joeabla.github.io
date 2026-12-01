@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making random drops feel fair: Tidecaller, by Joe Abla</title>
+<meta name="description" content="How Tidecaller makes randomness feel fair without changing the long-run odds.">
+<link rel="preload" href="assets/fonts/recursive-latin-full.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap"><header class="top"><a class="me" href="index.html">Joe Abla</a><a class="opt" href="index.html#work">Projects</a><a class="opt" href="cv.html">CV</a><a class="mail" href="mailto:joeabla272@gmail.com">Email me</a></header></div>
+<main class="wrap proj">
+<article class="panel case" style="--tint:var(--t-sky)">
+<div class="p-head"><span class="sticker" style="--c:var(--map)">Senior study, 2026</span><span class="pname">Tidecaller</span></div>
+  <h1>Making random drops feel fair without changing the odds</h1>
+  <p class="lede">My senior study asked how to make randomness feel fair. I designed an adaptive drop-rate system and built a small fishing game in Unity to test it, because in fishing, luck is the whole game.</p>
+  <dl class="meta-row"><div><dt>Role</dt><dd>Solo: systems design and all code</dd></div><div><dt>Time</dt><dd>6 weeks</dd></div><div><dt>Tools</dt><dd>Unity 6, C#</dd></div><div><dt>Test bed</dt><dd>A fishing game, art from the Unity Asset Store</dd></div><div><dt>Status</dt><dd>Finished study, not yet played by others</dd></div></dl>
+  <div class="results"><h2>Results</h2><ul><li>Across 100,000 simulated casts, every rarity landed within 0.01% of its stated odds.</li><li>Long dry spells shortened, with no guaranteed drop for players to count down.</li><li>Not yet tested with players. That is the next step.</li></ul></div>
+  <div class="live fmini big" id="fm-page" role="region" aria-label="Fishing minigame using Tidecaller's drop rates">
+  <div class="fscene"><svg class="fbg" viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="SKY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD8F2"/><stop offset="1" stop-color="#E4F5FB"/></linearGradient>
+      <linearGradient id="SEA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4AA3CC"/><stop offset="1" stop-color="#1F5F86"/></linearGradient></defs>
+      <rect width="400" height="175" fill="url(#SKY)"/><circle cx="335" cy="28" r="14" fill="#FFE59A"/>
+      <path d="M0 62 Q60 50 120 60 T260 56 T400 60 V75 H0Z" fill="#7CC07A"/><path d="M0 70 Q90 62 190 70 T400 68 V80 H0Z" fill="#5FA86A"/>
+      <rect y="76" width="400" height="99" fill="url(#SEA)"/>
+      <g stroke="#ffffff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"><path d="M30 98q10-5 20 0t20 0"/><path d="M300 92q10-5 20 0t20 0"/><path d="M150 140q10-5 20 0t20 0"/><path d="M330 150q10-5 20 0t20 0"/><path d="M60 158q10-5 20 0t20 0"/></g>
+      <path d="M-6 178 L118 34" stroke="#6B4429" stroke-width="7" stroke-linecap="round"/><path d="M118 34 Q190 40 240 112" stroke="#1C231F" stroke-width="1.2" fill="none" stroke-opacity=".7"/>
+    </svg>
+    <span class="fring"></span><span class="fbob"><i></i></span>
+    <div class="ffish" aria-hidden="true"></div>
+    <div class="fbanner" aria-live="polite"></div>
+    <button class="fcast" type="button">Cast</button>
+  </div>
+  <div class="fhud">
+    <div class="fluck"><span class="fll">Your luck</span><span class="fmeter"><i></i></span><span class="flv"></span></div>
+    <p class="fmsg"></p>
+    <div class="flog" aria-label="Your last catches"></div>
+  </div>
+</div>
+  <p class="cap">Try it. The luck meter shows how far the rare odds have risen during a dry spell. A simplified browser version of the system, using Tidecaller's real drop rates.</p>
+  <h2 class="sub-h">The problem</h2>
+  <div class="principle" style="--c:var(--map)"><b>Design for how players think</b><p>After a bad run, players feel they're due a good catch. With fair odds they aren't: that's the gambler's fallacy. Losses also hit harder than wins, so one dry spell can ruin a session that was perfectly fair. The constraint: make "I'm due" feel true without changing the long-run odds.</p></div>
+  <h2 class="sub-h">The system</h2>
+  <p class="body">As a catch gets overdue, its odds lean in: gently at first, then faster, up to a cap. To keep the long-run rates honest, a rarity that has come up more than its share is pulled back a little. It works on three layers at once (rarity, item type and individual item), and five settings tune it for other games.</p>
+  <p class="body">The option I rejected was a pity counter, a guaranteed drop after a set number of tries. Players learn it, count down to it, and stop feeling luck at all. With leaning odds, nothing is ever certain.</p>
+  <h2 class="sub-h">Plain luck against Tidecaller</h2>
+  <p class="sub-p">Both cast at the same moment with the same random roll. One fishes with plain odds, the other with Tidecaller's. Cast a few times and watch the dry spells.</p>
+  <div class="fishgame" id="fishgame">
+    <div class="anglers"><div class="angler" id="a-plain"><h4>Plain luck <small>casts: <span class="n">0</span></small></h4><div class="water"><div class="ring"></div><div class="bob"><i></i></div></div><div class="say" hidden></div><div class="catch"></div><div class="dry">Casts since a rare catch: <b class="drynum">0</b> <span style="color:var(--muted)">(longest: <b class="worst">0</b>)</span><div class="drybar"><i></i></div></div><div class="haul" aria-label="Last 30 catches"></div></div><div class="angler" id="a-tide"><h4>Tidecaller <small>casts: <span class="n">0</span></small></h4><div class="water"><div class="ring"></div><div class="bob"><i></i></div></div><div class="say" hidden></div><div class="catch"></div><div class="dry">Casts since a rare catch: <b class="drynum">0</b> <span style="color:var(--muted)">(longest: <b class="worst">0</b>)</span><div class="drybar"><i></i></div></div><div class="boost">Rare odds right now: <b class="boostv">×1.0</b></div><div class="haul" aria-label="Last 30 catches"></div></div></div>
+    <div class="fishctrl"><button class="btn big" type="button" id="castbtn">Cast</button><button class="btn alt" type="button" id="cast10btn">Cast 10 times</button><span class="hint">or press Space</span></div>
+    <div class="legend"></div>
+    <p class="hand" style="margin-top:10px">A simplified browser version of the system, using Tidecaller's real drop rates.</p>
+  </div>
+  <h2 class="sub-h">What I'd change</h2>
+  <p class="body">Pulling lucky streaks back keeps the long-run odds honest, but a lucky streak is fun. Next time I'd let those run and balance it elsewhere, and I'd put it in front of players to see whether it feels fair to anyone but me.</p>
+</article>
+<nav class="nextp" aria-label="More projects"><a class="go" href="carnival.html"><span>Next project</span><b>Carnival Conquest</b></a><a class="all" href="index.html#work">All projects</a></nav>
+</main>
+<footer class="wrap"><div class="panel" style="--tint:var(--t-gold)"><h2>Looking for a junior designer?</h2><p>I'm looking for game design, systems design, level design and balance roles, remote or with relocation.</p><div class="links"><a href="mailto:joeabla272@gmail.com">joeabla272@gmail.com</a><a href="Joe_Abla_CV.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/joe-abla">LinkedIn</a><a href="https://github.com/Djoaieuh">GitHub</a><a href="https://djoaieuh.itch.io">itch.io</a></div></div><small>© 2026 Joe Abla. Balatro is a trademark of LocalThunk and Playstack; Joker art is from Balatro by LocalThunk. Balatro Rebalanced is an unofficial fan mod.</small></footer>
+<script src="site.js"></script>
+</body>
+</html>
